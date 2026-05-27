@@ -231,6 +231,7 @@ void Hexpansion::begin() {
 
     Serial.printf("[Hexpansion] I2C slave 0x%02X on GPIO %d/%d (%uKB)\n",
         HEX_I2C_ADDR, PIN_I2C_SDA, PIN_I2C_SCL, HEX_EEPROM_SIZE / 1024);
+
 }
 
 void Hexpansion::update() {

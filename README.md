@@ -44,13 +44,13 @@ pio run -t upload          # flash via USB (hold BOOTSEL, plug in, release)
 
 Edit `badge-app/app.py` with your Tildagon app code. The pre-build script automatically packages it into the firmware image on each build. See the [Tildagon app development docs](https://tildagon.badge.emfcamp.org/tildagon-apps/development/) for the app API.
 
-The example app is a simple counter controlled with the badge buttons.
+The example app is a simple counter (UP +1, DOWN -1, OK resets to zero) that also displays which hexpansion port it's plugged into.
 
 ## Configuration
 
 ### Pin mapping
 
-Edit `include/config.h` to match your wiring. The I2C pins must connect to the hexpansion slot's HS_I (SDA) and HS_J (SCL) pads:
+Edit `include/config.h` to match your wiring. The I2C pins must connect to the hexpansion slot's SDA and SCL lines:
 
 ```c
 #define PIN_I2C_SDA 12
@@ -99,9 +99,11 @@ Protocol is standard I2C EEPROM with 2-byte addressing:
 
 ### Resource usage
 
-With the example app:
-- **RAM:** ~52% of 256KB (64KB EEPROM buffer + framework overhead)
-- **Flash:** ~9% of 2MB
+With the example app (Pico target):
+- **RAM:** ~29% of 256KB (64KB EEPROM buffer + framework overhead)
+- **Flash:** ~8% of 2MB
+
+The onboard LED blinks as a heartbeat to confirm the firmware is running. For Pico W, change `board = rpipicow` in `platformio.ini` (RAM usage increases to ~52% due to the WiFi driver).
 
 ## Extending this
 
